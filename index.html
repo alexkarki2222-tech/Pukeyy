@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen {
+  display: none;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 340px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.active { display: block; }
+
+button {
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: none;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.yes { background: #ff4d6d; color: white; }
+.no  { background: #ddd; position: absolute; }
+
+img { width: 100%; border-radius: 15px; margin-top: 15px; }
+
+/* Entrance animation */
+#card {
+  position: absolute;
+  left: -400px;
+  animation: pullIn 3s forwards;
+}
+
+@keyframes pullIn {
+  to { left: 50%; transform: translateX(-50%); }
+}
+
+/* Falling hearts */
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 24px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRANCE -->
+<div class="screen active" id="entrance">
+  <img id="card" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+</div>
+
+<!-- ENVELOPE -->
+<div class="screen" id="envelope">
+  <h2>📩 Tap to open</h2>
+  <img src="https://media.giphy.com/media/l0MYC0LajbaPoEADu/giphy.gif" onclick="openLetter()">
+</div>
+
+<!-- QUESTION -->
+<div class="screen" id="question">
+  <h2>Will you be my Valentine? 💖</h2>
+
+  <img src="https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif">
+
+  <div>
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="no" id="noBtn" onclick="sayNo()">No 😐</button>
+  </div>
+
+  <p id="msg"></p>
+</div>
+
+<!-- YES SCREEN -->
+<div class="screen" id="yesScreen">
+  <h1>I knew it 😌❤️</h1>
+  <p>You would say YES</p>
+
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+  <img src="https://media.giphy.com/media/3oz8xIsloV7zOmt81G/giphy.gif">
+</div>
+
+<script>
+let noCount = 0;
+const noBtn = document.getElementById("noBtn");
+const msg = document.getElementById("msg");
+
+// move to envelope after entrance
+setTimeout(() => {
+  document.getElementById("entrance").classList.remove("active");
+  document.getElementById("envelope").classList.add("active");
+}, 3200);
+
+function openLetter() {
+  document.getElementById("envelope").classList.remove("active");
+  document.getElementById("question").classList.add("active");
+  startHearts();
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }, 300);
+}
+
+function sayNo() {
+  noCount++;
+
+  if (noCount === 1) {
+    msg.innerText = "baby kina no hora 😭😭";
+  } 
+  else if (noCount === 2) {
+    msg.innerText = "kasto no matrei ho baby yes thicha na";
+  } 
+  else {
+    msg.innerText = "jau no ko button nei thichna dinna 😤";
+    runAway();
+  }
+}
+
+function runAway() {
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 250;
+    const y = Math.random() * 150;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+}
+
+function sayYes() {
+  document.getElementById("question").classList.remove("active");
+  document.getElementById("yesScreen").classList.add("active");
+}
+</script>
+
+</body>
+  </html>
